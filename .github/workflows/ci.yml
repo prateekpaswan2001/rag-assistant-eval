@@ -1,0 +1,26 @@
+name: CI
+on:
+  push:
+  pull_request:
+jobs:
+  test-and-eval:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run tests, standard library only
+        run: python3 -m unittest discover -s tests -v
+      - name: Run evaluation harness
+        run: python3 eval/run_eval.py
+      - name: Gate on retrieval quality
+        run: |
+          python3 - << 'PY'
+          import json, sys
+          data = json.load(open("eval/results.json"))
+          m = data["results"]["hybrid_rerank"]
+          print(m)
+          if m["hit_rate_at_5"] < 0.85 or m["abstention_accuracy"] < 0.8:
+              sys.exit("Evaluation gate failed")
+          PY
