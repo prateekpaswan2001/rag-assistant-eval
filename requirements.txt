@@ -1,0 +1,5 @@
+# Core system runs on the Python standard library only.
+# These are optional, for the FastAPI serving mode and pytest runner.
+fastapi>=0.110
+uvicorn>=0.29
+pytest>=8.0
