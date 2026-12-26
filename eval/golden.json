@@ -1,0 +1,509 @@
+{
+  "description": "60 question golden set. 48 answerable, 12 unanswerable. Frozen for tuning comparisons.",
+  "questions": [
+    {
+      "question": "How does a token bucket refill tokens and cap the long term rate?",
+      "expected_doc": "token-bucket",
+      "answer_keywords": [
+        "capacity",
+        "refill"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why does a token bucket allow short bursts?",
+      "expected_doc": "token-bucket",
+      "answer_keywords": [
+        "burst",
+        "capacity"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What should a server return when a token bucket rejects a request?",
+      "expected_doc": "token-bucket",
+      "answer_keywords": [
+        "429",
+        "retry-after"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why add jitter after a Retry-After response?",
+      "expected_doc": "token-bucket",
+      "answer_keywords": [
+        "jitter",
+        "thundering herd"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "How does a sliding window counter estimate the last window?",
+      "expected_doc": "sliding-window",
+      "answer_keywords": [
+        "weighted",
+        "previous window"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What is the fixed window boundary burst problem?",
+      "expected_doc": "sliding-window",
+      "answer_keywords": [
+        "boundary",
+        "double"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why is a sliding window counter cheaper than a sliding window log?",
+      "expected_doc": "sliding-window",
+      "answer_keywords": [
+        "memory",
+        "approximate"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why does a Redis Lua script remove rate limiter races?",
+      "expected_doc": "redis-lua",
+      "answer_keywords": [
+        "atomically",
+        "race"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why should a Lua script use Redis server time for refill?",
+      "expected_doc": "redis-lua",
+      "answer_keywords": [
+        "server time",
+        "drift"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What does EVALSHA do with a cached Lua script digest?",
+      "expected_doc": "redis-lua",
+      "answer_keywords": [
+        "evalsha",
+        "digest"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "How does BM25 use term frequency and inverse document frequency?",
+      "expected_doc": "bm25",
+      "answer_keywords": [
+        "term frequency",
+        "inverse document frequency"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What does the b parameter control in BM25 length normalisation?",
+      "expected_doc": "bm25",
+      "answer_keywords": [
+        "length normalisation",
+        "0.75"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Where is BM25 strong and where does it fail with synonyms?",
+      "expected_doc": "bm25",
+      "answer_keywords": [
+        "exact",
+        "synonyms"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What is cosine similarity in embedding search?",
+      "expected_doc": "embeddings",
+      "answer_keywords": [
+        "cosine",
+        "angle"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "How are TF-IDF sparse vectors different from dense neural embeddings?",
+      "expected_doc": "embeddings",
+      "answer_keywords": [
+        "sparse",
+        "dense"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What does an HNSW index trade for faster vector search?",
+      "expected_doc": "embeddings",
+      "answer_keywords": [
+        "hnsw",
+        "recall"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why combine keyword search and vector search in hybrid search?",
+      "expected_doc": "hybrid-search",
+      "answer_keywords": [
+        "keyword",
+        "vector"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "How does reciprocal rank fusion merge two ranked lists?",
+      "expected_doc": "hybrid-search",
+      "answer_keywords": [
+        "rank",
+        "sixty"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why tune hybrid weights on a labelled evaluation set?",
+      "expected_doc": "hybrid-search",
+      "answer_keywords": [
+        "weights",
+        "evaluation"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What is two stage retrieval with reranking?",
+      "expected_doc": "reranking",
+      "answer_keywords": [
+        "candidate",
+        "reranker"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why is a cross encoder more accurate but slower?",
+      "expected_doc": "reranking",
+      "answer_keywords": [
+        "cross encoder",
+        "latency"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What signals does a feature reranker combine?",
+      "expected_doc": "reranking",
+      "answer_keywords": [
+        "coverage",
+        "title match"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why split documents into chunks for retrieval?",
+      "expected_doc": "chunking",
+      "answer_keywords": [
+        "context",
+        "relevance"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why use chunk overlap at boundaries?",
+      "expected_doc": "chunking",
+      "answer_keywords": [
+        "overlap",
+        "boundary"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What metadata should every chunk carry for citations?",
+      "expected_doc": "chunking",
+      "answer_keywords": [
+        "metadata",
+        "document id"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What makes an answer grounded with citations?",
+      "expected_doc": "citations-refusal",
+      "answer_keywords": [
+        "cites",
+        "verify"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "When should a refusal gate abstain from answering?",
+      "expected_doc": "citations-refusal",
+      "answer_keywords": [
+        "weak",
+        "hallucinating"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why score citation correctness separately from answer correctness?",
+      "expected_doc": "citations-refusal",
+      "answer_keywords": [
+        "citation correctness",
+        "trust"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What is a golden set in RAG evaluation?",
+      "expected_doc": "evaluation",
+      "answer_keywords": [
+        "golden set",
+        "unanswerable"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What do hit rate at k and mean reciprocal rank measure?",
+      "expected_doc": "evaluation",
+      "answer_keywords": [
+        "hit rate",
+        "reciprocal rank"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What does an ablation study prove about components?",
+      "expected_doc": "evaluation",
+      "answer_keywords": [
+        "ablation",
+        "component"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What should a FastAPI health endpoint report?",
+      "expected_doc": "fastapi",
+      "answer_keywords": [
+        "health",
+        "chunk count"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "How do Pydantic models validate FastAPI request bodies?",
+      "expected_doc": "fastapi",
+      "answer_keywords": [
+        "pydantic",
+        "422"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What serves a FastAPI application in production?",
+      "expected_doc": "fastapi",
+      "answer_keywords": [
+        "uvicorn",
+        "proxy"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why copy requirements first in a Dockerfile layer cache?",
+      "expected_doc": "docker-ci",
+      "answer_keywords": [
+        "cache",
+        "dependency layer"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "How does CI gating catch retrieval quality regressions?",
+      "expected_doc": "docker-ci",
+      "answer_keywords": [
+        "ci",
+        "regressions"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why pin dependency versions for reproducibility?",
+      "expected_doc": "docker-ci",
+      "answer_keywords": [
+        "pinning",
+        "reproducible"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What does pgvector add to PostgreSQL?",
+      "expected_doc": "pgvector",
+      "answer_keywords": [
+        "vector column",
+        "postgresql"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Which pgvector distance is usual for text embeddings?",
+      "expected_doc": "pgvector",
+      "answer_keywords": [
+        "cosine distance",
+        "embeddings"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "When does exact scan beat an HNSW index in pgvector?",
+      "expected_doc": "pgvector",
+      "answer_keywords": [
+        "exact scan",
+        "small"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why do webhook receivers get duplicate deliveries?",
+      "expected_doc": "webhooks-queues",
+      "answer_keywords": [
+        "retry",
+        "duplicate"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "How does an idempotency key process an event exactly once?",
+      "expected_doc": "webhooks-queues",
+      "answer_keywords": [
+        "idempotency key",
+        "exactly once"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why retry failed queue jobs with exponential backoff and jitter?",
+      "expected_doc": "webhooks-queues",
+      "answer_keywords": [
+        "backoff",
+        "dead letter"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "How do per client token buckets keep fairness between clients?",
+      "expected_doc": "token-bucket",
+      "answer_keywords": [
+        "per client",
+        "quota"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What memory does a sliding window counter use per key?",
+      "expected_doc": "sliding-window",
+      "answer_keywords": [
+        "constant memory",
+        "key"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "What error returns when a Lua script is not cached in Redis?",
+      "expected_doc": "redis-lua",
+      "answer_keywords": [
+        "noscript",
+        "script load"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Why do rare query terms carry more weight in BM25?",
+      "expected_doc": "bm25",
+      "answer_keywords": [
+        "rare",
+        "weight"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "When is exact cosine search over all vectors fast enough?",
+      "expected_doc": "embeddings",
+      "answer_keywords": [
+        "exact cosine",
+        "small corpus"
+      ],
+      "answerable": true
+    },
+    {
+      "question": "Who won the cricket world cup final last year?",
+      "expected_doc": null,
+      "answer_keywords": [],
+      "answerable": false
+    },
+    {
+      "question": "What is the capital city of France and its population?",
+      "expected_doc": null,
+      "answer_keywords": [],
+      "answerable": false
+    },
+    {
+      "question": "How do I bake sourdough bread at home?",
+      "expected_doc": null,
+      "answer_keywords": [],
+      "answerable": false
+    },
+    {
+      "question": "What is the stock price of Tesla today?",
+      "expected_doc": null,
+      "answer_keywords": [],
+      "answerable": false
+    },
+    {
+      "question": "Explain quantum entanglement for a physics exam.",
+      "expected_doc": null,
+      "answer_keywords": [],
+      "answerable": false
+    },
+    {
+      "question": "Which Bollywood movie won best film this year?",
+      "expected_doc": null,
+      "answer_keywords": [],
+      "answerable": false
+    },
+    {
+      "question": "How many moons does Jupiter have in total?",
+      "expected_doc": null,
+      "answer_keywords": [],
+      "answerable": false
+    },
+    {
+      "question": "What is the best hotel to stay in Goa?",
+      "expected_doc": null,
+      "answer_keywords": [],
+      "answerable": false
+    },
+    {
+      "question": "How do I change a bicycle tyre tube?",
+      "expected_doc": null,
+      "answer_keywords": [],
+      "answerable": false
+    },
+    {
+      "question": "What is the exchange rate of euro to rupee?",
+      "expected_doc": null,
+      "answer_keywords": [],
+      "answerable": false
+    },
+    {
+      "question": "Who painted the Mona Lisa and when?",
+      "expected_doc": null,
+      "answer_keywords": [],
+      "answerable": false
+    },
+    {
+      "question": "How does photosynthesis work in plant leaves?",
+      "expected_doc": null,
+      "answer_keywords": [],
+      "answerable": false
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "corpus": {
+    "status": "ok",
+    "documents": 14,
+    "chunks": 42,
+    "corpus": "demo corpus, self written technical notes",
+    "embedding": "local TF-IDF vectors, no paid API key"
+  },
+  "golden_set": "60 questions, 48 answerable, 12 unanswerable",
+  "results": {
+    "bm25": {
+      "mode": "bm25",
+      "questions": 60,
+      "answerable": 48,
+      "unanswerable": 12,
+      "hit_rate_at_5": 1.0,
+      "mrr": 0.9896,
+      "answer_keyword_accuracy": 0.9479,
+      "citation_correctness": 0.9792,
+      "answered_answerable": 48,
+      "false_refusals": 0,
+      "abstention_accuracy": 1.0,
+      "latency_ms_p50": 1.855,
+      "latency_ms_p95": 1.975,
+      "cost_per_query_usd": 0.0,
+      "failures": [
+        {
+          "question": "What does an HNSW index trade for faster vector search?",
+          "expected_doc": "embeddings",
+          "got_docs": [
+            "pgvector"
+          ],
+          "kind": "citation does not include expected document"
+        }
+      ]
+    },
+    "hybrid": {
+      "mode": "hybrid",
+      "questions": 60,
+      "answerable": 48,
+      "unanswerable": 12,
+      "hit_rate_at_5": 1.0,
+      "mrr": 0.9896,
+      "answer_keyword_accuracy": 0.9375,
+      "citation_correctness": 1.0,
+      "answered_answerable": 48,
+      "false_refusals": 0,
+      "abstention_accuracy": 1.0,
+      "latency_ms_p50": 1.843,
+      "latency_ms_p95": 1.985,
+      "cost_per_query_usd": 0.0,
+      "failures": []
+    },
+    "hybrid_rerank": {
+      "mode": "hybrid_rerank",
+      "questions": 60,
+      "answerable": 48,
+      "unanswerable": 12,
+      "hit_rate_at_5": 1.0,
+      "mrr": 0.9896,
+      "answer_keyword_accuracy": 0.9375,
+      "citation_correctness": 1.0,
+      "answered_answerable": 48,
+      "false_refusals": 0,
+      "abstention_accuracy": 1.0,
+      "latency_ms_p50": 1.9,
+      "latency_ms_p95": 2.058,
+      "cost_per_query_usd": 0.0,
+      "failures": []
+    }
+  },
+  "note": "Local TF-IDF vectors, extractive answering, zero paid API cost. Numbers measured on the build machine, small demo corpus."
+}
